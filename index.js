@@ -2,6 +2,8 @@ const Jimp = require('jimp');
 const fs = require('fs');
 const https = require('https');
 
+//Add occasional log to stop Cloudflare build from timing out
+const keepaliveInterval = setInterval(() => console.log('Still loading images...'), 1000)
 console.log(`Generating cloud maps...`);
 
 const SOURCE_WIDTH = 8192;
@@ -178,6 +180,8 @@ function gamma(gamma, input) {
 }
 
 function processImages() {
+  clearInterval(keepaliveInterval);
+
   const irMapLeft = imageDataForType('IR_MAP_LEFT');
   const irMapRight = imageDataForType('IR_MAP_RIGHT');
   const dustMapLeft = imageDataForType('DUST_MAP_LEFT');
