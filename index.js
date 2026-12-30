@@ -18,7 +18,7 @@ const monthNumber = (new Date()).getMonth() + 1
 // Bump up Jimp memory limit
 const cachedJpegDecoder = Jimp.decoders['image/jpeg']
 Jimp.decoders['image/jpeg'] = (data) => {
-  const userOpts = { maxMemoryUsageInMB: 1024 }
+  const userOpts = { maxMemoryUsageInMB: 4096 }
   return cachedJpegDecoder(data, userOpts)
 }
 
