@@ -2,6 +2,12 @@ const Jimp = require('jimp');
 const fs = require('fs');
 const https = require('https');
 
+const v8 = require('node:v8');
+const { heap_size_limit } = v8.getHeapStatistics();
+const heapSizeInGB = heap_size_limit / (1024 * 1024 * 1024);
+
+console.log(`Heap size: ${heapSizeInGB} GB`);
+
 //Add occasional log to stop Cloudflare build from timing out
 const keepaliveInterval = setInterval(() => console.log('Still loading images...'), 1000)
 console.log(`Generating cloud maps...`);
@@ -138,12 +144,14 @@ function imageDataForType(type) {
 
 function checkIfAllLoaded(img) {
   console.log(`Finished loading ${img.type} from '${img.path}'`)
+  console.log(process.memoryUsage());
   // Return if there are any images which haven't loaded
   if(imagesToLoad.findIndex(i => !i.loaded) !== -1) {
     return;
   }
 
   console.log('All images loaded');
+  console.log(process.memoryUsage());
   processImages();
 }
 
@@ -194,6 +202,7 @@ function processImages() {
   const specularBase = imageDataForType('SPECULAR_BASE');
 
   console.log('Creating cloud map');
+  console.log(process.memoryUsage());
 
   // When we combine these images, we do them the wrong way round (left on the right, right on the left).
   // This is to make it easier to fix the gap at the antimeridian later on. We'll swap them back later.
@@ -337,6 +346,7 @@ function processImages() {
 
   // Save the cloud map
   console.log('Saving cloud map image');
+  console.log(process.memoryUsage());
   saveImageResolutions(cloudMap, 'clouds', ['jpg']);
 
   // Create version with alpha channel
@@ -361,6 +371,7 @@ function processImages() {
 
   // Save the cloud map with alpha
   console.log('Saving cloud map with alpha image');
+  console.log(process.memoryUsage());
   saveImageResolutions(cloudMapWithAlpha.colorType(4), 'clouds-alpha', ['png']);
 
   // Create inverted cloud map for shadows and night image
@@ -370,6 +381,7 @@ function processImages() {
 
   // Save the earth image
   console.log('Saving earth image');
+  console.log(process.memoryUsage());
   earthWithoutClouds
     .resize(cloudMap.bitmap.width, cloudMap.bitmap.height, Jimp.RESIZE_HERMITE)
     .composite(shadowMap, 0, 3, {mode: 'multiply', opacitySource: 0.55, opacityDest: 1})
@@ -382,6 +394,7 @@ function processImages() {
 
   // Save the night earth image
   console.log('Saving night earth image');
+  console.log(process.memoryUsage());
   earthWithoutCloudsNight
     .resize(cloudMap.bitmap.width, cloudMap.bitmap.height, Jimp.RESIZE_HERMITE)
     .composite(invertedCloudMap, 0, 0,  {
@@ -394,6 +407,7 @@ function processImages() {
 
   // Save the specular map
   console.log('Saving specular map image');
+  console.log(process.memoryUsage());
   specularBase
     .resize(cloudMap.bitmap.width, cloudMap.bitmap.height, Jimp.RESIZE_HERMITE)
     .composite(invertedCloudMap, 0, 0,  {
