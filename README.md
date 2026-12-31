@@ -1,5 +1,7 @@
 # Live cloud maps 🌍
 
+![Last generation date image](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fimagedate.txt&search=(%5B0-9%5D%7B4%7D-%5B0-9%5D%7B2%7D-%5B0-9%5D%7B2%7D)T(%5B0-9%5D%7B2%7D%3A%5B0-9%5D%7B2%7D%3A%5B0-9%5D%7B2%7D)&replace=%241%20%242&style=flat&label=Images%20last%20generated&cacheSeconds=30)
+
 This project provides free, near real-time, high resolution cloud maps of the whole Earth. You can use them for whatever you like, including as cloud textures in 3D modelling in software like Blender or Xplanet, or in 2D graphics.
 
 You can see them in use on my [3D ISS tracker](https://iss.matteason.co.uk).
