@@ -4,7 +4,7 @@
 
 ![Last generation time](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fclouds-generated-datetime.txt&search=([0-9]{4}-[0-9]{2}-[0-9]{2})T([0-9]{2}%3A[0-9]{2}%3A[0-9]{2})&replace=%241%20%242&style=flat&label=Last%20image%20generation%20(UTC)&cacheSeconds=30)
 
-This project provides free, near real-time, high resolution cloud maps of the whole Earth. You can use them for whatever you like, including as cloud textures in 3D modelling in software like Blender or Xplanet, or in 2D graphics.
+This project provides free, near real-time, high resolution cloud maps of the whole Earth. You can use them for whatever you like, including as cloud textures in JavaScript/three.js projects, 3D modelling in software like Blender or Xplanet, or in 2D graphics.
 
 You can see them in use on my [3D ISS tracker](https://iss.matteason.co.uk).
 
@@ -22,7 +22,7 @@ Here's the latest image:
 
 Other formats and resolutions are shown below.
 
-If you have any feedback you can [raise an issue](https://github.com/matteason/live-cloud-maps/issues/new), [start a discussion](https://github.com/matteason/live-cloud-maps/discussions/new) or find me on Bluesky: ([@matteason.me](https://bsky.app/profile/matteason.me))
+If you have any feedback you can [raise an issue](https://github.com/matteason/live-cloud-maps/issues/new), [start a discussion](https://github.com/matteason/live-cloud-maps/discussions/new) or find me on Bluesky: [@matteason.me](https://bsky.app/profile/matteason.me)
 
 If you find this project useful and you're feeling spendy, you can <a href='https://ko-fi.com/R5R2CWXB1' target='_blank'>support me on Ko-Fi</a>:
 
