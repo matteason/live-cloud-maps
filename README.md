@@ -41,7 +41,7 @@ use `https://clouds.matteason.co.uk/images/[RESOLUTION]/[FILENAME]` you'll alway
 
 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) is enabled, so you can use the latest daily images directly in JavaScript - for example, in a [three.js TextureLoader](https://threejs.org/docs/#api/en/loaders/TextureLoader).
 
-Two text files are available containing the date and time that the source images were captured by EUMETSAT and when Live Cloud Maps' images were generated. There's a delay of around least 30 minutes between capture and generation. Use:
+Two text files are available containing the date and time that the source images were captured by EUMETSAT and when Live Cloud Maps' images were generated. There's a delay of around 30 minutes between capture and generation. Use:
 
 - https://clouds.matteason.co.uk/images/clouds-captured-datetime.txt for the capture timestamp. This is useful for knowing what date and time is depicted in the images. Current value: ![Current value of clouds-captured-datetime.txt file as an image](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fclouds-captured-datetime.txt&search=.%2B&label=%20&color=%23666)
 - https://clouds.matteason.co.uk/images/clouds-generated-datetime.txt for the generated timestamp. This is useful for knowing whether you need to refresh your copy of the images; you can periodically poll this file and only fetch the images when it changes.  Current value: ![Current value of clouds-generated-datetime.txt file as an image](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fclouds-generated-datetime.txt&search=.%2B&label=%20&color=%23666)
