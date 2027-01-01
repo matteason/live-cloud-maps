@@ -1,6 +1,8 @@
 # Live cloud maps 🌍
 
-![Last generation date image](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fimagedate.txt&search=(%5B0-9%5D%7B4%7D-%5B0-9%5D%7B2%7D-%5B0-9%5D%7B2%7D)T(%5B0-9%5D%7B2%7D%3A%5B0-9%5D%7B2%7D%3A%5B0-9%5D%7B2%7D)&replace=%241%20%242&style=flat&label=Images%20last%20generated&cacheSeconds=30)
+![Last image capture time](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fclouds-captured-datetime.txt&search=([0-9]{4}-[0-9]{2}-[0-9]{2})T([0-9]{2}%3A[0-9]{2}%3A[0-9]{2})&replace=%241%20%242&style=flat&label=Last%20image%20capture%20(UTC)&cacheSeconds=30)
+
+![Last generation time](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fclouds-generated-datetime.txt&search=([0-9]{4}-[0-9]{2}-[0-9]{2})T([0-9]{2}%3A[0-9]{2}%3A[0-9]{2})&replace=%241%20%242&style=flat&label=Last%20image%20generation%20(UTC)&cacheSeconds=30)
 
 This project provides free, near real-time, high resolution cloud maps of the whole Earth. You can use them for whatever you like, including as cloud textures in 3D modelling in software like Blender or Xplanet, or in 2D graphics.
 
@@ -38,6 +40,13 @@ Images are updated eight times a day, every three hours, and pushed to `clouds.m
 use `https://clouds.matteason.co.uk/images/[RESOLUTION]/[FILENAME]` you'll always stay up-to-date.
 
 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) is enabled, so you can use the latest daily images directly in JavaScript - for example, in a [three.js TextureLoader](https://threejs.org/docs/#api/en/loaders/TextureLoader).
+
+Two text files are available containing the date and time that the source images were captured by EUMETSAT and when Live Cloud Maps' images were generated. There's a delay of around least 30 minutes between capture and generation. Use:
+
+- https://clouds.matteason.co.uk/images/clouds-captured-datetime.txt for the capture timestamp. This is useful for knowing what date and time is depicted in the images. Current value: ![Current value of clouds-captured-datetime.txt file as an image](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fclouds-captured-datetime.txt&search=.%2B&label=%20&color=%23666)
+- https://clouds.matteason.co.uk/images/clouds-generated-datetime.txt for the generated timestamp. This is useful for knowing whether you need to refresh your copy of the images; you can periodically poll this file and only fetch the images when it changes.  Current value: ![Current value of clouds-generated-datetime.txt file as an image](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fclouds.matteason.co.uk%2Fimages%2Fclouds-generated-datetime.txt&search=.%2B&label=%20&color=%23666)
+
+Timestamps are in ISO 8601 format, UTC timezone.
 
 I can't guarantee the freshness or quality of images; source data may not be available, or may be temporarily degraded.
 
