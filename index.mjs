@@ -87,18 +87,18 @@ const imagesToLoad = [
   }
 ];
 
+let newHash;
+let captureDatetime;
+
 // We check if the EUMETSAT images have changed by hashing a small version of the IR map and comparing it to the previous hash
 const checkImgRes = await fetch(UPDATE_CHECK_IMAGE_URL);
 if(!checkImgRes.ok) {
   console.error(`Failed to fetch update check image: ${checkImgRes.statusCode}`);
 } else {
   const bytes = Buffer.from(await checkImgRes.arrayBuffer());
-  const newHash = crypto.createHash('sha1').update(bytes).digest('hex');
+  newHash = crypto.createHash('sha1').update(bytes).digest('hex');
 
   console.log(`New image update hash is ${newHash}`)
-
-  // Write the hash so we can compare it next run
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'update-hash.txt'), newHash);
 
   // Get the old hash to compare
   const oldHashRes = await fetch(UPDATE_CHECK_HASH_URL);
@@ -136,8 +136,7 @@ function loadImage(img) {
       if(img.recordTimestamp && res.headers.warning) {
         const timestamp = res.headers.warning.match(/Default value used: time=(?<time>[^ ]+)/)
         if(timestamp.groups.time) {
-          // Write latest image timestamp
-          fs.writeFileSync(path.join(OUTPUT_DIR, 'clouds-captured-datetime.txt'), timestamp.groups.time);
+          captureDatetime = timestamp.groups.time
         }
       }
 
@@ -447,6 +446,12 @@ function processImages() {
     });
 
   saveImageResolutions(specularBase, 'specular', ['jpg']);
+
+  // Write the hash so we can compare it next run
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'update-hash.txt'), newHash);
+
+  // Write latest image timestamp
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'clouds-captured-datetime.txt'), captureDatetime);
 
   // Write latest build timestamp
   fs.writeFileSync(path.join(OUTPUT_DIR, 'clouds-generated-datetime.txt'), new Date().toISOString());
